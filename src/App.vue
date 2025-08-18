@@ -40,8 +40,25 @@
               </svg>
             </div>
           </div>
-          <div class="theme-toggle">
-            <div class="toggle-button"></div>
+          <div class="theme-toggle" :class="{ dark: isDark }" @click="toggleTheme">
+            <div class="toggle-button" :class="{ 'dark-mode': isDark }">
+              <img
+                v-if="!isDark"
+                class="toggle-icon"
+                src="@/assets/sun.svg"
+                alt="Light mode"
+                width="20"
+                height="20"
+              />
+              <img
+                v-else
+                class="toggle-icon"
+                src="@/assets/moon.svg"
+                alt="Dark mode"
+                width="20"
+                height="20"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -110,7 +127,17 @@
 </template>
 
 <script setup lang="ts">
-// 로그인 로직은 나중에 추가
+import { ref } from 'vue'
+
+// 테마 상태 관리 (Light 모드가 기본값)
+const isDark = ref(false)
+
+// 테마 토글 함수
+const toggleTheme = () => {
+  isDark.value = !isDark.value
+  // 실제 테마 변경 로직은 여기에 추가
+  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
+}
 </script>
 
 <style lang="scss" scoped>
@@ -366,21 +393,52 @@ $pc-breakpoint: 1024px;
   .theme-toggle {
     width: 60px;
     height: 32px;
-    background-color: #efefef;
-    border: 1px solid #dfdfe0;
-    border-radius: 40px;
-    padding: 3.2px;
+    background-color: #ffffff;
+    border: 1px solid #e1e5e9;
+    background: #efefef;
+    border-radius: 16px;
+    padding: 2px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #d1d5db;
+    }
+
+    &.dark {
+      // background-color: #374151;
+      // border-color: #4b5563;
+      background: #2b263c;
+    }
 
     .toggle-button {
-      width: 25.6px;
-      height: 25.6px;
-      background-color: #fff;
-      border-radius: 50%;
-      transition: all 0.3s ease;
+      width: 28px;
+      height: 28px;
+      padding: 3.2px;
+      gap: 19.2px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(28px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+      &.dark-mode {
+        transform: translateX(0);
+      }
+
+      .toggle-icon {
+        width: 20px;
+        height: 20px;
+        transition: all 0.3s ease;
+
+        // 이미지 색상은 SVG 파일 자체에서 결정됨
+        filter: none;
+      }
     }
   }
 }
