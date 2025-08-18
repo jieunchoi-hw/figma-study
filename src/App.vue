@@ -236,6 +236,11 @@ $pc-breakpoint: 1024px;
   }
 }
 
+// 다크 테마에서 로고 텍스트 색상 변경
+.left-panel.dark-theme .logo-section .logo .oasis-text {
+  color: #ffffff;
+}
+
 .character-section {
   position: absolute;
   width: 72.22%;
@@ -267,6 +272,11 @@ $pc-breakpoint: 1024px;
   z-index: 10;
 }
 
+// 다크 테마에서 저작권 텍스트 색상 변경
+.left-panel.dark-theme .copyright {
+  color: #a0a0a0;
+}
+
 // 우측 패널
 .right-panel {
   flex: 1;
@@ -277,6 +287,10 @@ $pc-breakpoint: 1024px;
   flex-direction: column;
   font-family: 'Pretendard', sans-serif;
   overflow: hidden;
+
+  &.dark-theme {
+    background-color: #09031c;
+  }
 
   // 태블릿 이하에서 배경 이미지 적용
   @media (max-width: #{$pc-breakpoint - 1px}) {
@@ -336,6 +350,11 @@ $pc-breakpoint: 1024px;
   }
 }
 
+// 다크 테마에서 모바일 저작권 텍스트 색상 변경
+.right-panel.dark-theme .mobile-copyright {
+  color: #a0a0a0;
+}
+
 .header {
   display: flex;
   justify-content: flex-end;
@@ -381,6 +400,7 @@ $pc-breakpoint: 1024px;
     }
   }
 
+  // 다크 테마에서 모바일 로고 텍스트 색상 변경 (올바른 선택자)
   .header-right {
     display: flex;
     align-items: center;
@@ -405,11 +425,20 @@ $pc-breakpoint: 1024px;
     }
   }
 
+  // 다크 테마에서 언어 선택기 색상 변경
+  &.dark-theme .language-selector {
+    color: #efefef;
+
+    .arrow-down {
+      color: #ffffff;
+    }
+  }
+
   .theme-toggle {
     width: 60px;
     height: 32px;
     background-color: #ffffff;
-    border: 1px solid #e1e5e9;
+    border: 0.5px solid #e1e5e9;
     background: #efefef;
     border-radius: 16px;
     padding: 2px;
@@ -426,6 +455,7 @@ $pc-breakpoint: 1024px;
       // background-color: #374151;
       // border-color: #4b5563;
       background: #2b263c;
+      border: none;
     }
 
     .toggle-button {
@@ -454,6 +484,21 @@ $pc-breakpoint: 1024px;
         // 이미지 색상은 SVG 파일 자체에서 결정됨
         filter: none;
       }
+    }
+  }
+}
+
+// 태블릿/모바일에서 다크 테마 텍스트 색상 변경
+.right-panel.dark-theme .header {
+  .mobile-logo .logo .oasis-text {
+    color: #ffffff;
+  }
+
+  .language-selector {
+    color: #ffffff;
+
+    .arrow-down {
+      color: #ffffff;
     }
   }
 }
@@ -523,6 +568,20 @@ $pc-breakpoint: 1024px;
   }
 }
 
+// 다크 테마에서 타이틀과 설명 색상 변경
+.right-panel.dark-theme .title-section {
+  .main-title {
+    .subtitle,
+    .title {
+      color: #ffffff;
+    }
+  }
+
+  .description {
+    color: #b0b0b0;
+  }
+}
+
 .login-form {
   .form-fields {
     display: flex;
@@ -573,6 +632,10 @@ $pc-breakpoint: 1024px;
     color: #47484c;
     cursor: pointer;
 
+    .dark-theme {
+      color: #efefef;
+    }
+
     svg {
       width: 20px;
       height: 20px;
@@ -609,6 +672,55 @@ $pc-breakpoint: 1024px;
     &:active {
       transform: translateY(0);
     }
+  }
+}
+
+// 다크 테마 스타일
+.left-panel.dark-theme {
+  color: #ffffff;
+
+  .title-section {
+    .subtitle,
+    .title,
+    .description {
+      color: #ffffff;
+    }
+
+    .oasis-gradient {
+      color: #ffffff;
+    }
+  }
+
+  .login-form {
+    .form-fields .input-field {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      input {
+        color: #ffffff;
+        background-color: transparent;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+      }
+    }
+
+    .forgot-password {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+.right-panel.dark-theme .header {
+  .mobile-logo {
+    .oasis-text {
+      color: #ffffff;
+    }
+  }
+
+  .language-selector {
+    color: #ffffff;
   }
 }
 
