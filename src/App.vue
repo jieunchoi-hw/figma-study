@@ -1,7 +1,7 @@
 <template>
   <div class="oasis-login">
     <!-- 좌측 패널 -->
-    <div class="left-panel">
+    <div class="left-panel" :class="{ 'dark-theme': isDark }">
       <!-- 로고 -->
       <div class="logo-section">
         <div class="logo">
@@ -20,7 +20,7 @@
     </div>
 
     <!-- 우측 패널 -->
-    <div class="right-panel">
+    <div class="right-panel" :class="{ 'dark-theme': isDark }">
       <!-- 상단 헤더 -->
       <div class="header">
         <!-- 태블릿 모드에서만 보이는 로고 -->
@@ -127,16 +127,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { useTheme } from 'vuetify'
 
-// 테마 상태 관리 (Light 모드가 기본값)
-const isDark = ref(false)
+// Vuetify 테마 시스템 사용
+const theme = useTheme()
+
+// 현재 테마가 다크 모드인지 확인
+const isDark = computed(() => theme.global.name.value === 'dark')
 
 // 테마 토글 함수
 const toggleTheme = () => {
-  isDark.value = !isDark.value
-  // 실제 테마 변경 로직은 여기에 추가
-  document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
+  // Vuetify 테마 전환
+  theme.global.name.value = theme.global.name.value === 'light' ? 'dark' : 'light'
 }
 </script>
 
@@ -184,6 +187,10 @@ $pc-breakpoint: 1024px;
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
+
+  &.dark-theme {
+    background-image: url('@/assets/images/dark-login-bg.png');
+  }
 
   // 이미지 파일이 없을 경우 fallback 배경
   &::before {
@@ -279,6 +286,10 @@ $pc-breakpoint: 1024px;
     background-repeat: no-repeat;
     position: relative;
 
+    &.dark-theme {
+      background-image: url('@/assets/images/dark-login-bg.png');
+    }
+
     // 이미지 파일이 없을 경우 fallback 배경
     &::before {
       content: '';
@@ -299,6 +310,10 @@ $pc-breakpoint: 1024px;
     background-position: center;
     background-repeat: no-repeat;
     min-width: 390px;
+
+    &.dark-theme {
+      background-image: url('@/assets/images/dark-login-bg.png');
+    }
   }
 }
 
