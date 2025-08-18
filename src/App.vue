@@ -23,16 +23,26 @@
     <div class="right-panel">
       <!-- 상단 헤더 -->
       <div class="header">
-        <div class="language-selector">
-          <span>Korean</span>
-          <div class="arrow-down">
-            <svg width="20" height="20" viewBox="0 0 20 20">
-              <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
-            </svg>
+        <!-- 태블릿 모드에서만 보이는 로고 -->
+        <div class="mobile-logo">
+          <div class="logo">
+            <div class="ci-icon"></div>
+            <span class="oasis-text">OASIS</span>
           </div>
         </div>
-        <div class="theme-toggle">
-          <div class="toggle-button"></div>
+
+        <div class="header-right">
+          <div class="language-selector">
+            <span>Korean</span>
+            <div class="arrow-down">
+              <svg width="20" height="20" viewBox="0 0 20 20">
+                <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="theme-toggle">
+            <div class="toggle-button"></div>
+          </div>
         </div>
       </div>
 
@@ -90,6 +100,11 @@
           </div>
         </div>
       </div>
+
+      <!-- 모바일에서만 보이는 저작권 -->
+      <div class="mobile-copyright">
+        Copyright © All right reserved by Hanwha Systems Co., Ltd.
+      </div>
     </div>
   </div>
 </template>
@@ -137,7 +152,7 @@ $pc-breakpoint: 1024px;
   max-width: 900px;
   height: 100vh;
   position: relative;
-  background-image: url('@/assets/images/light-login-bg.png'); // 실제 이미지 경로로 변경 필요
+  background-image: url('@/assets/images/light-login-bg.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -228,6 +243,55 @@ $pc-breakpoint: 1024px;
   flex-direction: column;
   font-family: 'Pretendard', sans-serif;
   overflow: hidden;
+
+  // 태블릿 이하에서 배경 이미지 적용
+  @media (max-width: #{$pc-breakpoint - 1px}) {
+    background-image: url('@/assets/images/light-login-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+
+    // 이미지 파일이 없을 경우 fallback 배경
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, #f4f8fb, #e2e8f6);
+      z-index: -1;
+    }
+  }
+
+  // 모바일에서도 배경 이미지 적용
+  @media (max-width: #{$tablet-breakpoint - 1px}) {
+    background-image: url('@/assets/images/light-login-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-width: 390px;
+  }
+}
+
+.mobile-copyright {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 140%;
+  font-family: 'Pretendard', sans-serif;
+  color: #858588;
+  z-index: 10;
+
+  // 모바일에서만 표시
+  @media (max-width: #{$tablet-breakpoint - 1px}) {
+    display: block;
+  }
 }
 
 .header {
@@ -236,6 +300,50 @@ $pc-breakpoint: 1024px;
   align-items: center;
   padding: 87px 132px 0 0;
   gap: 24px;
+
+  // 태블릿 이하에서 헤더 레이아웃 변경
+  @media (max-width: #{$pc-breakpoint - 1px}) {
+    justify-content: space-between;
+    padding: 40px 20px 0 20px;
+  }
+
+  .mobile-logo {
+    display: none;
+
+    // 태블릿 이하에서만 로고 표시
+    @media (max-width: #{$pc-breakpoint - 1px}) {
+      display: block;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      .ci-icon {
+        width: 32px;
+        height: 30px;
+        background-image: url('@/assets/ci.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        border-radius: 6px;
+        margin-right: 6px;
+      }
+
+      .oasis-text {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 25px;
+        color: #171719;
+      }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
 
   .language-selector {
     display: flex;
@@ -299,6 +407,7 @@ $pc-breakpoint: 1024px;
 }
 
 .title-section {
+  white-space: nowrap;
   margin-bottom: 64px;
 
   .main-title {
@@ -465,16 +574,58 @@ $pc-breakpoint: 1024px;
 }
 
 @media (max-width: #{$tablet-breakpoint - 1px}) {
+  .oasis-login {
+    min-width: 320px;
+  }
+
   .main-content {
     padding: 20px;
   }
 
   .content-wrapper {
     width: 100%;
+    max-width: 334px;
+    margin: 0 auto;
   }
 
   .header {
-    padding: 40px 20px 0 0;
+    padding: 20px 20px 0 20px;
+  }
+
+  .title-section {
+    .main-title {
+      .subtitle,
+      .title {
+        font-size: 28px;
+      }
+
+      .title .oasis-gradient {
+        font-size: 30px;
+      }
+    }
+
+    .description {
+      font-size: 14px;
+    }
+  }
+
+  .login-form {
+    .form-fields .input-field {
+      height: 60px;
+
+      input {
+        font-size: 16px;
+      }
+    }
+
+    .login-button {
+      height: 60px;
+      font-size: 16px;
+    }
+
+    .forgot-password {
+      font-size: 14px;
+    }
   }
 }
 </style>
